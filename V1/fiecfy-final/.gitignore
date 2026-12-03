@@ -1,0 +1,30 @@
+# Dependências (NUNCA subir para o GitHub)
+node_modules/
+**/node_modules/
+vendor/
+**/vendor/
+backend/vendor.incompleto-*/
+
+# Variáveis de ambiente e senhas
+.env
+**/.env
+.env.*
+!.env.example
+
+# Builds e caches
+dist/
+**/dist/
+build/
+.vite/
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+
+# Sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+frontend/.env
+backend/bootstrap/cache/*.php
