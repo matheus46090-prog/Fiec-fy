@@ -1,8 +1,0 @@
-{
-  "routes": [
-    { "path": "/", "title": "Início · FiecFy" },
-    { "path": "/buscar", "title": "Buscar · FiecFy" },
-    { "path": "/playlist/:id", "title": "Playlist · FiecFy" },
-    { "path": "/login", "title": "Entrar · FiecFy" }
-  ]
-}
