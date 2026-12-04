@@ -97,63 +97,57 @@ class ApiTest extends TestCase
     public function test_initial_music_catalog_seeds_only_available_tracks_idempotently(): void
     {
         Storage::fake('public');
-        foreach (['musica1.mp3', 'musica2.mp3', 'musica3.mp3', 'musica4.mp3', 'musica5.mp3'] as $file) {
+        foreach (['musica1.mp3', 'musica2.mp3', 'musica3.mp3', 'musica4.mp3', 'musica5.mp3', 'musica6.mp3', 'musica7.mp3', 'musica8.mp3'] as $file) {
             Storage::disk('public')->put('songs/'.$file, 'audio');
         }
 
         $this->seed(InitialMusicCatalogSeeder::class);
         $this->seed(InitialMusicCatalogSeeder::class);
 
-        $this->assertDatabaseCount('songs', 5);
+        $this->assertDatabaseCount('songs', 8);
         $this->assertDatabaseHas('songs', [
             'title' => 'Bohemian Rhapsody',
             'audio_url' => 'http://localhost/api/stream/musica1.mp3',
         ]);
         $this->assertDatabaseHas('songs', [
-            'title' => 'Enter Sandman',
+            'title' => 'You Don\'t Fool Me',
             'audio_url' => 'http://localhost/api/stream/musica3.mp3',
         ]);
         $this->assertDatabaseHas('albums', [
-            'title' => 'METALLICA',
-            'cover_image' => 'https://upload.wikimedia.org/wikipedia/en/2/2c/Metallica_-_Metallica_cover.jpg',
+            'title' => 'HOT SPACE',
+            'cover_image' => 'https://upload.wikimedia.org/wikipedia/pt/9/99/Queen-Hot_Space.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original',
         ]);
+        $this->assertDatabaseHas('songs', ['title' => 'Raining Blood']);
+        $this->assertDatabaseHas('songs', ['title' => 'Take On Me']);
+        $this->assertDatabaseHas('songs', ['title' => 'Out of Touch']);
         $this->assertDatabaseHas('songs', ['title' => 'Duality']);
     }
 
-    public function test_catalog_mapping_migration_corrects_wrong_audio_and_slipknot_art(): void
+    public function test_catalog_migration_restores_backend_tracks_and_removes_enter_sandman(): void
     {
-        $queen = Artist::factory()->create(['name' => 'Queen']);
-        $hotSpace = Album::factory()->create(['title' => 'HOT SPACE', 'artist_id' => $queen->id]);
-        $wrongTrack = Song::factory()->create([
-            'title' => 'You Don\'t Fool Me',
-            'album_id' => $hotSpace->id,
-            'audio_url' => 'http://localhost/api/stream/musica3.mp3',
-        ]);
-        $slipknot = Artist::factory()->create(['name' => 'Slipknot']);
-        $slipknotAlbum = Album::factory()->create([
-            'title' => 'SLIPKNOT',
-            'artist_id' => $slipknot->id,
-            'cover_image' => 'https://example.test/old-cover.jpg',
-        ]);
-        Song::factory()->create(['title' => 'Duality', 'album_id' => $slipknotAlbum->id]);
-        Song::factory()->create(['title' => 'Psychosocial', 'album_id' => $slipknotAlbum->id]);
+        Storage::fake('public');
+        foreach (['musica1.mp3', 'musica2.mp3', 'musica3.mp3', 'musica4.mp3', 'musica5.mp3', 'musica6.mp3', 'musica7.mp3', 'musica8.mp3'] as $file) {
+            Storage::disk('public')->put('songs/'.$file, 'audio');
+        }
+
+        $metallica = Artist::factory()->create(['name' => 'Metallica']);
+        $metallicaAlbum = Album::factory()->create(['title' => 'METALLICA', 'artist_id' => $metallica->id]);
+        Song::factory()->create(['title' => 'Enter Sandman', 'album_id' => $metallicaAlbum->id]);
 
         $environment = app()->environment();
         app()->detectEnvironment(fn () => 'production');
         try {
-            $migration = require database_path('migrations/2026_12_04_000001_correct_catalog_track_mappings.php');
+            $migration = require database_path('migrations/2026_12_04_000002_restore_backend_catalog.php');
             $migration->up();
         } finally {
             app()->detectEnvironment(fn () => $environment);
         }
 
-        $correctedTrack = $wrongTrack->fresh('album.artist');
-        $this->assertSame('Enter Sandman', $correctedTrack->title);
-        $this->assertSame('Metallica', $correctedTrack->album->artist->name);
-        $this->assertSame('http://localhost/api/stream/musica3.mp3', $correctedTrack->audio_url);
-        $this->assertDatabaseMissing('songs', ['title' => 'You Don\'t Fool Me']);
+        $this->assertDatabaseMissing('songs', ['title' => 'Enter Sandman']);
+        $this->assertDatabaseHas('songs', ['title' => 'You Don\'t Fool Me', 'audio_url' => 'http://localhost/api/stream/musica3.mp3']);
+        $this->assertDatabaseHas('songs', ['title' => 'Take On Me', 'audio_url' => 'http://localhost/api/stream/musica7.mp3']);
         $this->assertDatabaseHas('songs', [
-            'title' => 'Psychosocial',
+            'title' => 'Duality',
             'cover_image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGUAsFxPGPmdLUYBHcCmT3o7-5xaQgFABO7jPDqrAgnU2C2gAUQvpny6MY&s=10',
         ]);
     }

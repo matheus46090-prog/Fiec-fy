@@ -21,6 +21,9 @@ COPY V1/fiecfy-final/frontend/public/audio/musica1.mp3 \
     V1/fiecfy-final/frontend/public/audio/musica3.mp3 \
     V1/fiecfy-final/frontend/public/audio/musica4.mp3 \
     V1/fiecfy-final/frontend/public/audio/musica5.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica6.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica7.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica8.mp3 \
     /usr/local/share/fiecfy/audio/
 
 WORKDIR /var/www/html
