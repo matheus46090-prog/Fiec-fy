@@ -3,6 +3,8 @@ FROM php:8.3-apache
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libonig-dev libpq-dev libxml2-dev unzip \
     && docker-php-ext-install mbstring pdo_pgsql xml \
+    && printf 'upload_max_filesize=15M\npost_max_size=20M\n' > /usr/local/etc/php/conf.d/uploads.ini \
+    && php -r 'if (ini_get("upload_max_filesize") !== "15M" || ini_get("post_max_size") !== "20M") exit(1);' \
     && rm -f /etc/apache2/mods-enabled/mpm_*.load /etc/apache2/mods-enabled/mpm_*.conf \
     && a2enmod mpm_prefork rewrite \
     && a2dismod mpm_event \

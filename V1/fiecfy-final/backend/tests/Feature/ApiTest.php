@@ -105,7 +105,7 @@ class ApiTest extends TestCase
                 'duration' => 180,
                 'release_year' => 2025,
                 'album_id' => $album->id,
-                'audio_file' => UploadedFile::fake()->create('local-track.mp3', 10, 'audio/mpeg'),
+                'audio_file' => UploadedFile::fake()->create('local-track.mp3', 3 * 1024, 'audio/mpeg'),
             ]);
 
         $response->assertCreated()

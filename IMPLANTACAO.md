@@ -45,4 +45,4 @@ Em `FRONTEND_ORIGINS`, informe a origem exata do site publicado no Vercel, sem b
 
 ## Arquivos de áudio e dados do banco
 
-As migrações do banco são executadas automaticamente, mas os dados de exemplo de desenvolvimento não são carregados. O Git ignora os arquivos de áudio locais e eles também são excluídos da imagem Docker; portanto, não são enviados durante a publicação. Após a implantação, envie pelo aplicativo somente arquivos de áudio que você tenha autorização para distribuir.
+O formulário aceita arquivos MP3, WAV e OGG de até 15 MB. As migrações do banco são executadas automaticamente, mas os dados de exemplo de desenvolvimento não são carregados. O Git ignora os arquivos de áudio locais e eles também são excluídos da imagem Docker; portanto, não são enviados durante a publicação. Após a implantação, envie pelo aplicativo somente arquivos de áudio que você tenha autorização para distribuir.
