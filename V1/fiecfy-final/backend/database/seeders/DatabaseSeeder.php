@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
                 ['artist' => 'Queen', 'genre' => 'pop', 'album' => 'Hot space', 'year' => 1982, 'cover' => 'https://upload.wikimedia.org/wikipedia/pt/9/99/Queen-Hot_Space.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original', 'song' => 'You Don\'t Fool Me', 'duration' => 342, 'file' => 'musica3.mp3'],
 
                 ['artist' => 'Michael Jackson', 'genre' => 'Pop/R&B', 'album' => 'Xscape', 'year' => 2014, 'cover' => 'https://i.scdn.co/image/ab67616d0000b27335f36cb686b0d5a12ab3a9f0', 'song' => 'Chicago', 'duration' => 245, 'file' => 'musica4.mp3'],
-                ['artist' => 'Slipknot', 'genre' => 'Nu Metal', 'album' => 'Slipknot', 'year' => 2004, 'cover' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvaumpXrCgZks5nHZhyuCheP_zBSSw0CeJSGyQ7KJKnQ&s=10', 'song' => 'Duality', 'duration' => 211, 'file' => 'musica5.mp3'],
+                ['artist' => 'Slipknot', 'genre' => 'Nu Metal', 'album' => 'Slipknot', 'year' => 2004, 'cover' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGUAsFxPGPmdLUYBHcCmT3o7-5xaQgFABO7jPDqrAgnU2C2gAUQvpny6MY&s=10', 'song' => 'Duality', 'duration' => 211, 'file' => 'musica5.mp3'],
 
                 
                 ['artist' => 'Slayer', 'genre' => 'Thrash Metal', 'album' => 'Reign in Blood', 'year' => 1986, 'cover' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-fi1RRih0x2txPJrklB1tlxOEgOhaHLPcJnvQITwzXA&s=10', 'song' => 'Raining Blood', 'duration' => 257, 'file' => 'musica6.mp3'],

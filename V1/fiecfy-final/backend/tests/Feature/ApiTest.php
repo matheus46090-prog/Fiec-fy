@@ -7,6 +7,7 @@ use App\Models\Artist;
 use App\Models\Playlist;
 use App\Models\Song;
 use App\Models\User;
+use Database\Seeders\InitialMusicCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -91,6 +92,24 @@ class ApiTest extends TestCase
             ->assertJsonPath('data.0.title', 'FiecSearchSong')
             ->assertJsonPath('meta.per_page', 15)
             ->assertJsonPath('meta.total', 1);
+    }
+
+    public function test_initial_music_catalog_seeds_only_available_tracks_idempotently(): void
+    {
+        Storage::fake('public');
+        foreach (['musica1.mp3', 'musica2.mp3', 'musica3.mp3', 'musica4.mp3', 'musica5.mp3'] as $file) {
+            Storage::disk('public')->put('songs/'.$file, 'audio');
+        }
+
+        $this->seed(InitialMusicCatalogSeeder::class);
+        $this->seed(InitialMusicCatalogSeeder::class);
+
+        $this->assertDatabaseCount('songs', 5);
+        $this->assertDatabaseHas('songs', [
+            'title' => 'Bohemian Rhapsody',
+            'audio_url' => 'http://localhost/api/stream/musica1.mp3',
+        ]);
+        $this->assertDatabaseHas('songs', ['title' => 'Duality']);
     }
 
     public function test_authenticated_user_can_upload_a_song_to_the_stream_route(): void

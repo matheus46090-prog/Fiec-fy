@@ -16,6 +16,13 @@ RUN apt-get update \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+COPY V1/fiecfy-final/frontend/public/audio/musica1.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica2.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica3.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica4.mp3 \
+    V1/fiecfy-final/frontend/public/audio/musica5.mp3 \
+    /usr/local/share/fiecfy/audio/
+
 WORKDIR /var/www/html
 COPY V1/fiecfy-final/backend/ ./
 
