@@ -10,7 +10,7 @@ mkdir -p storage/app/public/songs
 for audio_file in /usr/local/share/fiecfy/audio/*.mp3; do
     [ -f "$audio_file" ] || continue
     target_file="storage/app/public/songs/$(basename "$audio_file")"
-    if [ ! -f "$target_file" ]; then
+    if [ ! -f "$target_file" ] || ! cmp -s "$audio_file" "$target_file"; then
         cp "$audio_file" "$target_file"
     fi
 done
