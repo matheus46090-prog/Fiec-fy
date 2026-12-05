@@ -15,68 +15,55 @@
 
 @layer base {
   * {
-    box-sizing: border-box;
+    @apply box-border;
   }
 
   html {
-    min-width: 320px;
-    background: var(--color-page);
+    @apply min-w-[320px] bg-page;
   }
 
   body {
-    min-width: 320px;
-    min-height: 100vh;
-    margin: 0;
-    background: var(--color-page);
-    color: white;
-    font-family: var(--font-sans);
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
+    @apply min-w-[320px] min-h-screen m-0 bg-page text-white font-sans antialiased [font-synthesis:none] [text-rendering:optimizeLegibility];
   }
 
   button,
   input {
-    font: inherit;
+    @apply [font:inherit];
   }
 
   button {
-    cursor: pointer;
+    @apply cursor-pointer;
   }
 
   button:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
+    @apply cursor-not-allowed opacity-55;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-spotify);
-    outline-offset: 3px;
+    @apply outline-2 outline-spotify outline-offset-3;
   }
 
   ::selection {
-    background: rgb(30 215 96 / 35%);
+    @apply bg-spotify/35;
   }
-}
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  ::-webkit-scrollbar {
+    @apply size-2;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
 
-::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #3e3e3e;
-}
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-[#3e3e3e];
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #5a5a5a;
-}
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#5a5a5a];
+  }
 
-input[type="range"] {
-  accent-color: var(--color-spotify);
+  input[type="range"] {
+    @apply accent-spotify;
+  }
 }
